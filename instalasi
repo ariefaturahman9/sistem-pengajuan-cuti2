@@ -1,0 +1,110 @@
+# Panduan Instalasi Sistem Pengajuan Cuti
+
+## Persyaratan Sistem
+- PHP 7.4 atau lebih tinggi
+- MySQL 5.7 atau lebih tinggi
+- Web Server (Apache/Nginx)
+- Laragon (untuk development lokal)
+
+## Langkah Instalasi
+
+### 1. Persiapan Environment
+1. Install Laragon dari https://laragon.org/
+2. Jalankan Laragon dan pastikan Apache & MySQL aktif
+3. Buka folder `www` di Laragon (biasanya `C:\laragon\www`)
+
+### 2. Download dan Extract Project
+1. Download atau clone project ini
+2. Extract ke folder `www/sistem-cuti`
+3. Pastikan struktur folder sesuai dengan yang ada di README.md
+
+### 3. Setup Database
+1. Buka phpMyAdmin (http://localhost/phpmyadmin)
+2. Buat database baru dengan nama `sistem_cuti_cv_buana`
+3. Import file `database.sql` ke database yang baru dibuat
+4. Pastikan semua tabel berhasil dibuat
+
+### 4. Konfigurasi Database
+1. Buka file `config/database.php`
+2. Sesuaikan konfigurasi database jika diperlukan:
+   ```php
+   define('DB_HOST', 'localhost');
+   define('DB_USER', 'root');
+   define('DB_PASS', ''); // Kosong untuk Laragon default
+   define('DB_NAME', 'sistem_cuti_cv_buana');
+   ```
+
+### 5. Install DomPDF (untuk export PDF)
+1. Download DomPDF dari https://github.com/dompdf/dompdf/releases
+2. Extract ke folder `vendor/dompdf/`
+3. Pastikan struktur: `vendor/dompdf/dompdf/autoload.inc.php`
+
+### 6. Set Permissions (jika diperlukan)
+Pastikan folder berikut memiliki permission write:
+- `uploads/` (jika ada)
+- `temp/` (untuk temporary files)
+
+### 7. Testing
+1. Buka browser dan akses http://localhost/sistem-cuti
+2. Login dengan akun default:
+   - **Admin**: username `admin`, password `admin123`
+   - **Karyawan**: username `karyawan1`, password `pass123`
+
+## Konfigurasi Tambahan
+
+### Timezone
+Sesuaikan timezone di `config/config.php`:
+```php
+date_default_timezone_set('Asia/Jakarta');
+```
+
+### Email Notification (Opsional)
+Jika ingin mengaktifkan notifikasi email, tambahkan konfigurasi SMTP di `config/config.php`.
+
+### Security
+Untuk production:
+1. Ubah semua password default
+2. Set `display_errors = 0` di PHP
+3. Gunakan HTTPS
+4. Set session security yang lebih ketat
+
+## Troubleshooting
+
+### Error Koneksi Database
+- Pastikan MySQL service berjalan
+- Cek konfigurasi di `config/database.php`
+- Pastikan database sudah dibuat dan diimport
+
+### Error Permission
+- Pastikan folder project memiliki permission yang tepat
+- Untuk Windows/Laragon biasanya tidak ada masalah permission
+
+### Error DomPDF
+- Pastikan DomPDF sudah didownload dan diekstrak dengan benar
+- Cek path di file export PDF
+
+### Error Session
+- Pastikan session_start() berjalan dengan baik
+- Cek konfigurasi session di `config/config.php`
+
+## Fitur yang Dapat Dikembangkan
+
+1. **Email Notification**: Kirim email otomatis saat status cuti berubah
+2. **Mobile App**: Buat aplikasi mobile dengan API
+3. **Advanced Reporting**: Laporan yang lebih detail dengan chart
+4. **Multi-Company**: Support untuk multiple perusahaan
+5. **Approval Workflow**: Multi-level approval
+6. **Calendar Integration**: Integrasi dengan Google Calendar
+7. **File Upload**: Upload dokumen pendukung cuti
+8. **Backup System**: Sistem backup otomatis
+
+## Support
+
+Jika mengalami masalah dalam instalasi atau penggunaan, silakan:
+1. Cek dokumentasi ini kembali
+2. Periksa log error di PHP/Apache
+3. Pastikan semua persyaratan sistem terpenuhi
+
+---
+
+**Catatan**: Sistem ini dibuat untuk keperluan pembelajaran dan development. Untuk production, pastikan melakukan security audit dan testing yang menyeluruh.
